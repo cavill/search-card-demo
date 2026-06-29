@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Job search card — demo</title>
+<style>
+  html,body{margin:0;height:100%;}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:#1F1E1C;padding:24px;box-sizing:border-box;
+    font-family:'JJSans-Regular','JJ Sans',system-ui,sans-serif;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  @keyframes scfa-spin{to{transform:rotate(360deg)}}
+  .scfa-spin{animation:scfa-spin 1.1s linear infinite;transform-origin:50% 50%}
+  @keyframes scfa-sweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .scfa-shimmer{background-image:linear-gradient(100deg,#100F0F 38%,#BDBCB8 50%,#100F0F 62%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:scfa-sweep 1.5s linear infinite}
+  .scfa-card{font-family:'JJSans-Regular','JJ Sans',system-ui,sans-serif}
+  .scfa-card .med{font-family:'JJSans-Medium','JJ Sans',system-ui,sans-serif;font-weight:500}
+  .scfa-val{color:#100F0F99;font-variant-numeric:tabular-nums}
+  #scfa-btn{transition:opacity .4s ease, transform .4s ease, background-color .15s ease;}
+  #scfa-btn:hover{background-color:#100F0F;}
+  #scfa-btn:hover .scfa-btn-lbl{color:#fff;}
+  .scfa-btn-lbl{transition:color .15s ease;}
+  .scfa-settings{cursor:pointer;transition:color .15s ease;}
+  .scfa-settings:hover{color:#100F0F;}
+  .scfa-pg{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border-radius:999px;background:#fff;border:0.5px solid #100F0F1A;cursor:pointer;transition:background-color .15s ease, opacity .15s ease;}
+  .scfa-pg:hover{background-color:#F2F2EB;}
+  .scfa-pg.dis{opacity:0.35;pointer-events:none;}
+  .scfa-jobrow{display:flex;align-items:center;padding:8px 0;gap:12px;}
+  .scfa-clamp{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+</style>
+</head>
+<body>
+  <div class="scfa-card" style="width:445px;background:#FFFFFF;border:0.5px solid #100F0F1A;border-radius:10px;box-shadow:0 1px 2px #0000000D;overflow:clip;color:#100F0F;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 15px;">
+      <div style="font-size:15px;line-height:24px;">Job search</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div id="scfa-pill-run" style="display:flex;align-items:center;gap:4px;background:#C5E4E9;border-radius:999px;padding:6px 10px 6px 6px;transition:opacity 0.3s ease;">
+          <svg class="scfa-spin" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" fill="none" stroke="#22525A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="med" style="font-size:11px;color:#22525A;">Running</span>
+        </div>
+        <div id="scfa-pill-done" style="display:none;align-items:center;gap:4px;background:#E6FDE4;border-radius:999px;padding:6px 10px 6px 6px;opacity:0;transition:opacity 0.3s ease;">
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;"><path d="M20 6 9 17l-5-5" fill="none" stroke="#42BB40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="med" style="font-size:11px;color:#008D00;">Done</span>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 24 24" style="transform:rotate(180deg)" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="#716F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 15px 6px;font-size:11px;color:#100F0F99;">
+      <span>Task</span><span>Jobs screened</span>
+    </div>
+    <div style="display:flex;flex-direction:column;padding:6px 15px 10px;">
+      <div class="scfa-row" data-step="1" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;gap:12px;color:#100F0F99;opacity:0.5;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="circ med" style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;border-radius:999px;border:0.5px solid #100F0F1A;font-size:11px;">1</div>
+          <span class="scfa-lbl" style="font-size:11px;white-space:nowrap;">Gathering roles</span>
+          <span class="scfa-detail" style="display:none;align-items:center;gap:4px;font-size:11px;white-space:nowrap;color:#100F0F99;"><svg class="scfa-spin" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="scfa-dt"></span></span>
+        </div>
+        <span class="scfa-val" style="font-size:11px;white-space:nowrap;visibility:hidden;"></span>
+      </div>
+      <div class="scfa-row" data-step="2" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;gap:12px;color:#100F0F99;opacity:0.5;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="circ med" style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;border-radius:999px;border:0.5px solid #100F0F1A;font-size:11px;">2</div>
+          <span class="scfa-lbl" style="font-size:11px;white-space:nowrap;">Apply filters</span>
+          <span class="scfa-detail" style="display:none;align-items:center;gap:4px;font-size:11px;white-space:nowrap;color:#100F0F99;"><svg class="scfa-spin" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="scfa-dt"></span></span>
+        </div>
+        <span class="scfa-val" style="font-size:11px;white-space:nowrap;visibility:hidden;"></span>
+      </div>
+      <div class="scfa-row" data-step="3" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:2px;gap:12px;color:#100F0F99;opacity:0.5;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+          <div class="circ med" style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;border-radius:999px;border:0.5px solid #100F0F1A;font-size:11px;">3</div>
+          <span class="scfa-lbl" style="font-size:11px;white-space:nowrap;">Pick standout jobs</span>
+          <span class="scfa-detail" style="display:none;align-items:center;gap:4px;font-size:11px;white-space:nowrap;color:#100F0F99;"><svg class="scfa-spin" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="scfa-dt"></span></span>
+        </div>
+        <span class="scfa-val" style="font-size:11px;white-space:nowrap;visibility:hidden;"></span>
+      </div>
+    </div>
+    <div id="scfa-search" style="padding:4px 15px 15px;transition:opacity 0.25s ease;">
+      <div id="scfa-box" style="position:relative;width:100%;height:145px;background:#F2F2EB;border:1px solid #EBE9E1;border-radius:5px;overflow:hidden;">
+        <canvas id="scfa-canvas" style="position:absolute;top:0;left:0;"></canvas>
+        <div id="scfa-tip" style="position:absolute;left:50%;top:40%;transform:translate(-50%,calc(-100% - 8px)) scale(0.96);opacity:0;filter:blur(0);pointer-events:none;background:#fff;border:1px solid #EBE9E1;border-radius:3px;box-shadow:0 1px 2px #0000000D;padding:4px 8px;font-size:11px;line-height:14px;color:#100F0F99;white-space:nowrap;z-index:2;transform-origin:center bottom;transition:opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;"></div>
+        <div id="scfa-btn" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0.96);opacity:0;pointer-events:none;height:36px;display:flex;align-items:center;padding:0 18px;border-radius:4px;border:1px solid #100F0F;background:transparent;cursor:pointer;z-index:3;"><span class="med scfa-btn-lbl" style="font-size:13px;color:#100F0F;">Show 5 jobs</span></div>
+      </div>
+    </div>
+    <div id="scfa-results" style="display:none;flex-direction:column;padding:0 15px;opacity:0;transition:opacity 0.4s ease;">
+      <div style="height:0.5px;width:100%;background:#100F0F1A;flex-shrink:0;"></div>
+      <div style="padding:12px 0 8px;display:flex;align-items:center;justify-content:space-between;">
+        <div class="med" style="letter-spacing:0.06em;font-size:11px;line-height:14px;color:#716F6F;">FOUND 5 JOBS</div>
+        <div class="scfa-settings" style="font-size:11px;line-height:16px;color:#716F6F;">Search settings</div>
+      </div>
+      <div id="scfa-list" style="display:flex;flex-direction:column;gap:2px;min-height:172px;"></div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;padding:8px 0 12px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div id="scfa-pageinfo" style="font-size:11px;line-height:16px;color:#716F6F;">1–3 of 5</div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div id="scfa-prev" class="scfa-pg"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="#716F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div id="scfa-next" class="scfa-pg"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="#716F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+(function () {
+  var ROWS=20, DOT_RR=0.2, VW=150, DENSITY=0.5, SCROLL=9;
+  var BLUE_TARGET=50, FIN=5;
+  var TAN="#C2BCAE", TEAL="#80A1A6";
+  var DISCARD_SCALE=3.2, DISCARD_BLUR=7, DISCARD_STEP=0.04, DISCARD_MS=0.35;
+  var REVEAL_SPREAD=3.0, NB_FADE_SPREAD=2.6, NB_FADE_DUR=0.45, DONE_FADE=0.6;
+  var DUR={load:2.4, stream1:3.0, brake:0.85, gather:1.0, reduce:0.8, hold:1.4};
+  var STEPNAME={load:1,stream1:1,stream2:2,brake:2,gather:3,discard:3,reduce:3,hold:3,done:3};
+  var LBL_IDLE=["Gathering roles","Apply filters","Pick standout jobs"];
+  var LBL_ACTIVE=["Gathering roles","Applying filters","Picking standout jobs"];
+  var START=[0,16301,420], END=[16301,420,5], ROW_MAX=[16301,16301,420];
+  var CNT_DUR=[5.2,4.2,3.4];
+  var JOBS=["Product manager, Attio","Head of Product, HeliosX","Founding operator, Jasper","Product manager, Lovable","Director of Product, Fyxer"];
+  var JOBDATA=[
+    {title:"Product Manager", sub:"Attio · London, UK", initial:"A"},
+    {title:"Head of Product", sub:"HeliosX · Remote", initial:"H"},
+    {title:"Founding Operator", sub:"Jasper · San Francisco, CA", initial:"J"},
+    {title:"Product Manager", sub:"Lovable · Remote", initial:"L"},
+    {title:"Director of Product", sub:"Fyxer · London, UK", initial:"F"}
+  ];
+  var PER_PAGE=3;
+  var TIP_HOLD=1250, TIP_OUT_SCALE=1.18, TIP_OUT_BLUR=4;
+
+  var rng=(function(){var a=12345>>>0;return function(){a|=0;a=(a+0x6d2b79f5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;};})();
+  function hexToRgb(h){h=h.replace("#","");return{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)};}
+  var TANc=hexToRgb(TAN), TEALc=hexToRgb(TEAL);
+  var lerp=function(a,b,t){return a+(b-a)*t;}, clamp=function(t){return t<0?0:t>1?1:t;};
+  var easeOut=function(t){return 1-Math.pow(1-t,3);}, smooth=function(t){return t<=0?0:t>=1?1:t*t*(3-2*t);};
+  var tri=function(){return (Math.random()+Math.random())/2;};
+
+  function RollingNumber(el,maxValue){
+    el.textContent="";el.style.display="inline-flex";el.style.alignItems="center";
+    el.style.webkitMaskImage="linear-gradient(to bottom,transparent 0,#000 25%,#000 75%,transparent 100%)";
+    el.style.maskImage="linear-gradient(to bottom,transparent 0,#000 25%,#000 75%,transparent 100%)";
+    var H=16, places=String(Math.round(maxValue)).length, cs=[], cms=[];
+    for(var p=places-1;p>=0;p--){
+      var wr=document.createElement("span");wr.style.cssText="display:inline-block;width:0.62em;height:"+H+"px;overflow:hidden;";
+      var co=document.createElement("span");co.style.cssText="display:block;will-change:transform;";
+      for(var d=0;d<=10;d++){var dd=document.createElement("span");dd.style.cssText="display:block;width:100%;height:"+H+"px;line-height:"+H+"px;text-align:center;font-variant-numeric:tabular-nums;";dd.textContent=String(d%10);co.appendChild(dd);}
+      wr.appendChild(co);el.appendChild(wr);cs.push({wrap:wr,col:co,p:p});
+      if(p>0&&p%3===0){var cm=document.createElement("span");cm.textContent=",";cm.style.cssText="display:inline-block;height:"+H+"px;line-height:"+H+"px;";el.appendChild(cm);cms.push({el:cm,p:p});}
+    }
+    function ea(t){return t<=0?0:t>=1?1:t*t*(3-2*t);}
+    return {set:function(v){v=Math.max(0,v);cs.forEach(function(c){var q=v/Math.pow(10,c.p),b=Math.floor(q),f=q-b,rl=f>0.8?ea((f-0.8)/0.2):0,rp=(b%10)+rl;c.col.style.transform="translateY("+(-rp*H)+"px)";c.wrap.style.opacity=(c.p===0||v>=Math.pow(10,c.p))?"1":"0";});cms.forEach(function(cm){cm.el.style.opacity=(v>=Math.pow(10,cm.p))?"1":"0";});}};
+  }
+
+  var canvas=document.getElementById("scfa-canvas"), box=document.getElementById("scfa-box"), ctx=canvas.getContext("2d"), tip=document.getElementById("scfa-tip");
+  var pillRun=document.getElementById("scfa-pill-run"), pillDone=document.getElementById("scfa-pill-done");
+  var btn=document.getElementById("scfa-btn"), searchEl=document.getElementById("scfa-search"), resultsEl=document.getElementById("scfa-results");
+  var listEl=document.getElementById("scfa-list"), pageInfo=document.getElementById("scfa-pageinfo"), prevBtn=document.getElementById("scfa-prev"), nextBtn=document.getElementById("scfa-next");
+  var rows=[].slice.call(document.querySelectorAll(".scfa-row"));
+  var rollers=rows.map(function(row,i){return RollingNumber(row.querySelector(".scfa-val"),ROW_MAX[i]);});
+
+  var cell=6.5, oy=0, radius=1, W=0, H=0;
+  function resize(){var dpr=Math.min(window.devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=W+"px";canvas.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0);cell=Math.min(W/64,H/(ROWS+2));oy=(H-(ROWS-1)*cell)/2;radius=Math.max(1,cell*DOT_RR);}
+  resize();new ResizeObserver(resize).observe(box);
+
+  var dots=[];
+  function initDots(){dots=[];for(var col=0;col<VW;col++)for(var row=0;row<ROWS;row++){if(rng()<DENSITY)dots.push({col:col,row:row,blue:false,match:false,revealAt:0,fadeAt:0,o:0,ldelay:(col/VW)*1.3+rng()*0.3,x:0,y:0,s:1,bl:0,fromx:0,fromy:0,slot:null,survive:false,qslot:null,dcOrder:0});}}
+  initDots();
+
+  var MODE="load", modeT=0, scrollOffset=0, blueCount=0, blues=[], scrollSpeed=0, cycleClock=0, paused=false;
+  function px(d){d.x=(d.col-scrollOffset)*cell + W*0.05;d.y=oy+d.row*cell;}
+  function entryO(d){return clamp((W-d.x)/(cell*4));}
+  function blockSlots(){var w=10,h=5,s=[],cw=(w-1)*cell,ch=(h-1)*cell;for(var r=0;r<h;r++)for(var c=0;c<w;c++)s.push({x:W/2-cw/2+c*cell,y:H/2-ch/2+r*cell});return s;}
+  function quincunx(){var q=3*cell;return[{x:W/2,y:H/2},{x:W/2-q,y:H/2-q},{x:W/2+q,y:H/2-q},{x:W/2-q,y:H/2+q},{x:W/2+q,y:H/2+q}];}
+  var tipAnchor=null;
+  function hideTip(){tip.style.opacity="0";tip.style.transform="translate(-50%,calc(-100% - 8px)) scale("+TIP_OUT_SCALE+")";tip.style.filter="blur("+TIP_OUT_BLUR+"px)";tipAnchor=null;}
+  function inStream(){return MODE==="load"||MODE==="stream1"||MODE==="stream2";}
+
+  function initMatches(){
+    dots.forEach(px);
+    var cand=dots.filter(function(d){return d.x>W*0.48 && d.x<W*0.96 && d.o>0.5;});
+    for(var i=cand.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=cand[i];cand[i]=cand[j];cand[j]=t;}
+    var m=cand.slice(0,BLUE_TARGET);
+    m.forEach(function(d,k){d.match=true;d.revealAt=0.3+(k/BLUE_TARGET)*REVEAL_SPREAD+rng()*0.25;});
+    dots.forEach(function(d){d.fadeAt=d.match?999:(rng()*NB_FADE_SPREAD);});
+  }
+  function freeze(){
+    blues=dots.filter(function(d){return d.blue;});
+    blues.forEach(function(d){px(d);});
+    var slots=blockSlots();
+    var idx=blues.map(function(_,i){return i;}).sort(function(a,b){return (blues[a].y-blues[b].y)||(blues[a].x-blues[b].x);});
+    var ss=slots.slice().sort(function(a,b){return (a.y-b.y)||(a.x-b.x);});
+    idx.forEach(function(bi,k){blues[bi].slot=ss[k];});
+    var byc=blues.slice().sort(function(a,b){var da=(a.slot.x-W/2)*(a.slot.x-W/2)+(a.slot.y-H/2)*(a.slot.y-H/2),db=(b.slot.x-W/2)*(b.slot.x-W/2)+(b.slot.y-H/2)*(b.slot.y-H/2);return da-db;});
+    var qs=quincunx();for(var i=0;i<byc.length;i++){byc[i].survive=i<FIN;if(i<FIN)byc[i].qslot=qs[i];}
+    var disc=blues.filter(function(d){return !d.survive;}).sort(function(a,b){return (a.slot.x-b.slot.x)||(a.slot.y-b.slot.y);});disc.forEach(function(d,k){d.dcOrder=k;});
+    setMode("gather");
+  }
+  function setMode(m){MODE=m;modeT=0;if(m==="stream2")initMatches();if(m==="brake")hideTip();if(m==="done")finishUI();if(m==="gather"||m==="reduce"){blues.forEach(function(d){d.fromx=d.x;d.fromy=d.y;});}}
+
+  var curStep=-1, stepElapsed=0, activeDt=null, activeRoller=null;
+  function setActive(a){
+    activeDt=null;activeRoller=null;
+    rows.forEach(function(row,i){
+      var s=+row.getAttribute("data-step"), active=(s===a), done=(a!==0&&s<a);
+      row.style.opacity=active?"1":"0.5";row.style.color=active?"#100F0F":"#100F0F99";
+      var lbl=row.querySelector(".scfa-lbl");lbl.textContent=active?LBL_ACTIVE[s-1]:LBL_IDLE[s-1];lbl.classList.toggle("scfa-shimmer",active);
+      row.querySelector(".scfa-detail").style.display=active?"inline-flex":"none";
+      var val=row.querySelector(".scfa-val");
+      if(active){activeRoller=rollers[i];val.style.visibility="visible";rollers[i].set(START[s-1]);}
+      else if(done){val.style.visibility="visible";rollers[i].set(END[s-1]);}
+      else{val.style.visibility="hidden";}
+    });
+  }
+  function setDone(){
+    rows.forEach(function(row,i){
+      row.style.opacity="1";row.style.color="#100F0F99";
+      var lbl=row.querySelector(".scfa-lbl");lbl.textContent=LBL_ACTIVE[i];lbl.classList.remove("scfa-shimmer");
+      row.querySelector(".scfa-detail").style.display="none";
+      var val=row.querySelector(".scfa-val");val.style.visibility="visible";rollers[i].set(END[i]);
+    });
+  }
+  function finishUI(){
+    setDone();
+    pillRun.style.opacity="0";
+    setTimeout(function(){pillRun.style.display="none";pillDone.style.display="flex";requestAnimationFrame(function(){pillDone.style.opacity="1";});},260);
+    setTimeout(function(){btn.style.opacity="1";btn.style.transform="translate(-50%,-50%) scale(1)";btn.style.pointerEvents="auto";},700);
+  }
+
+  var page=0;
+  function renderPage(){
+    listEl.innerHTML="";
+    var start=page*PER_PAGE, end=Math.min(start+PER_PAGE, JOBDATA.length);
+    for(var i=start;i<end;i++){
+      var j=JOBDATA[i];
+      var row=document.createElement("div");row.className="scfa-jobrow";
+      var av=document.createElement("div");av.style.cssText="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;border-radius:8px;background:#F2F2EB;";
+      var ini=document.createElement("div");ini.className="med";ini.textContent=j.initial;ini.style.cssText="font-size:16px;color:#100F0F;";
+      av.appendChild(ini);
+      var col=document.createElement("div");col.style.cssText="display:flex;flex-direction:column;min-width:0;flex:1;gap:2px;";
+      var t=document.createElement("div");t.className="med scfa-clamp";t.textContent=j.title;t.style.cssText="font-size:13px;line-height:20px;color:#100F0F;";
+      var s=document.createElement("div");s.className="scfa-clamp";s.textContent=j.sub;s.style.cssText="font-size:11px;line-height:16px;color:#716F6F;";
+      col.appendChild(t);col.appendChild(s);
+      row.appendChild(av);row.appendChild(col);listEl.appendChild(row);
+    }
+    pageInfo.textContent=(start+1)+"–"+end+" of "+JOBDATA.length;
+    prevBtn.classList.toggle("dis", page===0);
+    nextBtn.classList.toggle("dis", end>=JOBDATA.length);
+  }
+  prevBtn.addEventListener("click",function(){if(page>0){page--;renderPage();}});
+  nextBtn.addEventListener("click",function(){if((page+1)*PER_PAGE<JOBDATA.length){page++;renderPage();}});
+
+  btn.addEventListener("click",function(){
+    btn.style.pointerEvents="none";
+    searchEl.style.opacity="0";
+    setTimeout(function(){
+      searchEl.style.display="none";paused=true;
+      page=0;renderPage();
+      resultsEl.style.display="flex";resultsEl.style.opacity="0";
+      requestAnimationFrame(function(){resultsEl.style.opacity="1";});
+    },250);
+  });
+  function resetSearch(){
+    resultsEl.style.opacity="0";
+    setTimeout(function(){resultsEl.style.display="none";},200);
+    searchEl.style.display="block";searchEl.style.opacity="0";requestAnimationFrame(function(){searchEl.style.opacity="1";});
+    btn.style.opacity="0";btn.style.pointerEvents="none";btn.style.transform="translate(-50%,-50%) scale(0.96)";
+    pillDone.style.opacity="0";
+    setTimeout(function(){pillDone.style.display="none";pillRun.style.display="flex";requestAnimationFrame(function(){pillRun.style.opacity="1";});},260);
+    scrollOffset=0;blueCount=0;blues=[];cycleClock=0;curStep=-1;ji=0;paused=false;
+    dots.forEach(function(d){d.blue=false;d.match=false;d.o=0;d.s=1;d.bl=0;d.slot=null;d.survive=false;d.qslot=null;});
+    setMode("load");
+  }
+  document.querySelector(".scfa-settings").addEventListener("click",resetSearch);
+
+  var ji=0;
+  function showTip(){
+    if(inStream()&&!paused){
+      var idx=ji%JOBS.length;ji++;
+      var tx=W/2+(tri()-0.5)*W*0.5, ty=H/2+(tri()-0.5)*H*0.5, best=null,bd=1e9;
+      for(var k=0;k<28;k++){var d=dots[Math.floor(Math.random()*dots.length)];if(d.o>0.6&&d.x>W*0.12&&d.x<W*0.9){var dx=d.x-tx,dy=d.y-ty,dd2=dx*dx+dy*dy;if(dd2<bd){bd=dd2;best=d;}}}
+      if(!best){hideTip();setTimeout(showTip,300);return;}
+      tipAnchor=best;tip.textContent=JOBS[idx];tip.style.left=best.x+"px";tip.style.top=best.y+"px";
+      tip.style.opacity="1";tip.style.transform="translate(-50%,calc(-100% - 8px)) scale(1)";tip.style.filter="blur(0)";
+      setTimeout(hideTip,TIP_HOLD);
+      setTimeout(showTip,TIP_HOLD+300+Math.random()*1400);
+    } else {hideTip();setTimeout(showTip,250);}
+  }
+  setTimeout(showTip,1100);
+
+  function update(dt){
+    modeT+=dt; cycleClock+=dt;
+    if(MODE==="load"){scrollSpeed=0;dots.forEach(function(d){px(d);d.o=entryO(d)*easeOut(clamp((modeT-d.ldelay)/0.4));});if(modeT>=DUR.load)setMode("stream1");}
+    else if(MODE==="stream1"){scrollSpeed=SCROLL;scrollOffset+=scrollSpeed*dt;dots.forEach(function(d){px(d);d.o=entryO(d);});if(modeT>=DUR.stream1)setMode("stream2");}
+    else if(MODE==="stream2"){
+      scrollSpeed=SCROLL;scrollOffset+=scrollSpeed*dt;blueCount=0;
+      dots.forEach(function(d){px(d);if(d.match){if(modeT>=d.revealAt)d.blue=true;d.o=entryO(d);if(d.blue)blueCount++;}else{d.o=entryO(d)*(1-easeOut(clamp((modeT-d.fadeAt)/NB_FADE_DUR)));}});
+      if(blueCount>=BLUE_TARGET)setMode("brake");
+    }
+    else if(MODE==="brake"){scrollSpeed=SCROLL*(1-smooth(modeT/DUR.brake));scrollOffset+=scrollSpeed*dt;dots.forEach(function(d){px(d);if(d.match)d.o=entryO(d);});if(modeT>=DUR.brake)freeze();}
+    else if(MODE==="gather"){var e=smooth(clamp(modeT/DUR.gather));blues.forEach(function(d){d.x=lerp(d.fromx,d.slot.x,e);d.y=lerp(d.fromy,d.slot.y,e);d.o=1;});if(modeT>=DUR.gather)setMode("discard");}
+    else if(MODE==="discard"){var total=0;blues.forEach(function(d){if(d.survive){d.o=1;}else{var lc=clamp((modeT-d.dcOrder*DISCARD_STEP)/DISCARD_MS),ee=easeOut(lc);d.s=1+(DISCARD_SCALE-1)*ee;d.bl=DISCARD_BLUR*ee;d.o=1-ee;total=Math.max(total,d.dcOrder*DISCARD_STEP+DISCARD_MS);}});if(modeT>=total+0.15)setMode("reduce");}
+    else if(MODE==="reduce"){var e2=smooth(clamp(modeT/DUR.reduce));blues.forEach(function(d){if(d.survive){d.x=lerp(d.fromx,d.qslot.x,e2);d.y=lerp(d.fromy,d.qslot.y,e2);d.o=1;}});if(modeT>=DUR.reduce)setMode("hold");}
+    else if(MODE==="hold"){if(modeT>=DUR.hold)setMode("done");}
+    else if(MODE==="done"){var fo=1-clamp(modeT/DONE_FADE);blues.forEach(function(d){d.o=d.survive?fo:0;});}
+
+    if(MODE!=="done"){
+      var step=STEPNAME[MODE];
+      if(step!==curStep){curStep=step;stepElapsed=0;setActive(step);} else {stepElapsed+=dt;}
+      if(activeRoller&&curStep>0){var pr=clamp(stepElapsed/CNT_DUR[curStep-1]);activeRoller.set(START[curStep-1]+(END[curStep-1]-START[curStep-1])*pr);}
+      if(activeDt){var loc=curStep===2?(" · Location: "+((stepElapsed/4.6<0.5)?"London":"Remote")):"";activeDt.textContent=Math.floor(cycleClock)+"s"+loc;}
+    }
+    if(tipAnchor && tip.style.opacity==="1"){tip.style.left=tipAnchor.x+"px";tip.style.top=tipAnchor.y+"px";}
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.filter="none";var cf="none";
+    var arr=(MODE==="gather"||MODE==="discard"||MODE==="reduce"||MODE==="hold"||MODE==="done")?blues:dots;
+    for(var i=0;i<arr.length;i++){var d=arr[i];if(d.o<0.02)continue;if(d.x<-6||d.x>W+6)continue;var want=d.bl>0.15?("blur("+d.bl.toFixed(2)+"px)"):"none";if(want!==cf){ctx.filter=want;cf=want;}var c=d.blue?TEALc:TANc;ctx.globalAlpha=d.o;ctx.fillStyle="rgb("+c.r+","+c.g+","+c.b+")";ctx.beginPath();ctx.arc(d.x,d.y,radius*d.s,0,Math.PI*2);ctx.fill();}
+    ctx.filter="none";ctx.globalAlpha=1;
+  }
+  var last=performance.now();
+  function frame(now){var dt=Math.min((now-last)/1000,0.05);last=now;if(!paused){update(dt);draw();}requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
